@@ -14,7 +14,7 @@ function run(args) {
   abortController = new AbortController();
   const { signal } = abortController;
 
-  solver(args.settings, args.max, args.target, signal);
+  solver(args.settings, args.max, args.target, args.exclude, signal);
 }
 
 function stop() {
@@ -37,7 +37,7 @@ async function loopYield(signal) {
   }
 }
 
-async function solver(settings, max, target, signal) {
+async function solver(settings, max, target, exclude, signal) {
   const cache = {};
 
   const result = await calculate(
@@ -54,7 +54,7 @@ async function solver(settings, max, target, signal) {
     if (cache[target]) return cache[target];
 
     // you can extract this number
-    if (target <= max && target % 10 !== 0) {
+    if (target <= max && target % 10 !== 0 && !exclude.includes(target)) {
       cache[target] = [{ number: target, source: "extractor" }, 0];
       return cache[target];
     }

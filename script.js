@@ -13,6 +13,7 @@ document.getElementById("mainform").onsubmit = async (e) => {
   };
   const max = +document.getElementById("max").value;
   const target = +document.getElementById("target").value;
+  const exclude = document.getElementById("exclude").value.split(",").map(Number);
 
   if (!(max && target)) return;
   progress.textContent = "Calculating...";
@@ -22,7 +23,7 @@ document.getElementById("mainform").onsubmit = async (e) => {
 
   start = new Date();
 
-  runComputation({ max, target, settings });
+  runComputation({ max, target, exclude, settings });
 
   // try {
   //   const answer = solve(settings, max, target);
